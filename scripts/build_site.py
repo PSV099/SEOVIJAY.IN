@@ -241,6 +241,97 @@ INDUSTRY_NOTES = [
     ("Home services", "Service-area information that reflects actual coverage and eligibility."),
 ]
 
+PAGE_DETAILS = {
+    "seo-services": (
+        "A useful SEO plan has to fit the site and the people doing the work.",
+        [
+            ("Start with the baseline", "Review important pages, search data, technical access and the enquiry path before choosing tactics."),
+            ("Set priorities together", "Separate urgent fixes from longer-term opportunities, and note effort, dependencies and owners."),
+            ("Keep reporting practical", "Connect completed work to observed changes, state the limits of the data and agree what to do next."),
+        ],
+    ),
+    "ai-seo-geo": (
+        "Good information is still the foundation, whatever search interface someone uses.",
+        [
+            ("Make brand facts consistent", "Use clear, accurate descriptions of services, locations and expertise across the site."),
+            ("Answer real questions", "Give useful answers with enough context and evidence for a reader to understand the subject."),
+            ("Measure cautiously", "Treat AI answers as variable observations, not guaranteed placements or a complete view of visibility."),
+        ],
+    ),
+    "local-seo": (
+        "Local visibility depends on the business, its eligible presence and the information customers need.",
+        [
+            ("Confirm profile eligibility", "Check that the business model and location meet platform requirements before making profile changes."),
+            ("Make local pages useful", "Describe the actual service and area; avoid thin near-duplicate location pages."),
+            ("Help customers choose", "Keep contact details, hours and service information accurate, then measure useful actions where possible."),
+        ],
+    ),
+    "digital-marketing": (
+        "Each channel needs a clear role and reporting that does not mix unlike results.",
+        [
+            ("Choose the channel by goal", "Match the audience, action and available budget to the channel before planning activity."),
+            ("Keep paid and organic distinct", "Report advertising spend and paid outcomes separately from organic search work."),
+            ("Check the destination", "Make sure landing pages, contact routes and measurement are ready before driving more visits."),
+        ],
+    ),
+    "about": (
+        "A straightforward working relationship makes decisions and responsibilities easier to understand.",
+        [
+            ("Speak with the person doing the work", "Recommendations and progress come directly from Vijayarangan, not a hand-off to an unnamed team."),
+            ("See the reasoning", "Findings are explained in plain language, with evidence and trade-offs rather than unexplained scores."),
+            ("Agree boundaries early", "Access, approvals, implementation owners and reporting expectations are settled before work begins."),
+        ],
+    ),
+    "industries": (
+        "The right approach depends on how customers decide and what the business can substantiate.",
+        [
+            ("Understand the decision", "Consider the questions, risks and comparison steps a customer faces before making contact."),
+            ("Check accuracy requirements", "Identify who reviews claims, service details and regulated information before publication."),
+            ("Confirm practical fit", "Agree access, internal owners and capacity to implement before defining a scope."),
+        ],
+    ),
+    "case-studies": (
+        "When published work is available, a useful case study should show its context and limits.",
+        [
+            ("Explain the starting point", "Describe the business goal, baseline period and relevant constraints that shaped the work."),
+            ("Show what changed", "Separate the actions taken from the outcomes observed and note the measurement source."),
+            ("Keep attribution honest", "State what can and cannot be attributed to the work, and publish only with permission."),
+        ],
+    ),
+    "blog": (
+        "The editorial focus is practical explanation, not a stream of generic posts.",
+        [
+            ("Technical foundations", "Plain-language notes on crawling, indexing, site changes and how to prioritise fixes."),
+            ("Local and content questions", "Guidance on accurate business information, useful service pages and real customer intent."),
+            ("Search changes", "Careful explanations of AI-assisted discovery that distinguish evidence from speculation."),
+        ],
+    ),
+    "resources": (
+        "Use these materials to organise a review; they are not client evidence or a substitute for expert judgement.",
+        [
+            ("Adapt the checklist", "Add your site's URLs, owners and constraints instead of treating a template as a scorecard."),
+            ("Record evidence", "Keep the source, date and affected pages with each observation so a teammate can verify it."),
+            ("Revisit the priorities", "Update the plan when implementation, performance data or business goals change."),
+        ],
+    ),
+    "free-seo-audit": (
+        "A little context helps make an initial review more relevant and avoids guessing about your goals.",
+        [
+            ("Share the website", "Include the main domain and any important service or location pages you want reviewed."),
+            ("Describe the goal", "Tell me what a useful outcome looks like for your business, such as better discovery or a clearer enquiry path."),
+            ("Mention constraints", "Note recent site changes, access limits or implementation resources that may affect recommendations."),
+        ],
+    ),
+    "contact": (
+        "A short, specific introduction is enough to start a useful conversation.",
+        [
+            ("Tell me what the business does", "A brief description and the customers you serve gives the website review some context."),
+            ("Point to the question", "Share a page, search issue or decision you would like help thinking through."),
+            ("Agree the next step", "We can decide whether an initial review, a consultation or no further work makes sense."),
+        ],
+    ),
+}
+
 
 def icon_svg() -> str:
     return """<svg class="brand-icon" viewBox="0 0 48 48" role="img" aria-label="SEOVijay search trend">
@@ -328,6 +419,15 @@ def service_page(service: dict) -> str:
     deliverables = "".join(f"<li>{escape(item)}</li>" for item in service["deliverables"])
     related = [s for s in SERVICES if s["group"] == service["group"] and s["slug"] != service["slug"]]
     related_html = "".join(f'<li>{service_link(s)}</li>' for s in related[:4])
+    review_cards = [
+        ("Understand the starting point", service["fit"]),
+        ("Check the issue against evidence", service["problem"]),
+        ("Turn findings into a usable plan", "Prioritise the relevant deliverables, owners and follow-up measures before work begins."),
+    ]
+    review_html = "".join(
+        f'<article class="detail-card"><span>{index:02d}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></article>'
+        for index, (title, copy) in enumerate(review_cards, 1)
+    )
     body = page_hero(service["title"], service["intro"], service["group"])
     body += f"""<section class="section"><div class="wrap content-columns">
   <article class="prose">
@@ -337,6 +437,11 @@ def service_page(service: dict) -> str:
     <p class="scope-note">The exact scope depends on your site, market, access and the time your team can put into implementation. We agree it before work starts.</p>
   </article>
   <aside class="side-note"><p class="eyebrow">How I work</p><h2>Evidence first. Then priorities.</h2><ol class="mini-steps"><li>Review your current position.</li><li>Agree the most useful actions.</li><li>Implement, measure and refine.</li></ol><a class="text-link" href="/free-seo-audit/">Ask for an initial review →</a></aside>
+</div></section>
+<section class="section section-paper"><div class="wrap">
+  <div class="section-heading"><p class="eyebrow">A useful review</p><h2>How {escape(service["title"])} work takes shape</h2><p>Recommendations are tied to the site, the business goal and what can realistically be implemented.</p></div>
+  <div class="detail-grid">{review_html}</div>
+  <p class="scope-note">No ranking or lead volume is guaranteed. The agreed scope will explain what is included, what depends on your team and how progress will be reviewed.</p>
 </div></section>
 <section class="section section-paper"><div class="wrap">
   <div class="section-heading"><h2>Questions about {escape(service["title"])}</h2></div>
@@ -404,19 +509,66 @@ def general_page(slug: str) -> str:
           <div class="prose"><h2>What happens next</h2><ol><li>I read your website and the goal you share.</li><li>I ask for any context needed to understand the situation.</li><li>We agree whether an audit, consultation or another next step makes sense.</li></ol><p>Reply timing will be confirmed for the live service; this preview does not accept or store form submissions.</p></div>
           <aside class="contact-card"><h2>Contact directly</h2><p><a href="mailto:psvijayarangan2001@gmail.com">psvijayarangan2001@gmail.com</a></p><p><a href="tel:+918660129212">+91 86601 29212</a></p><p><a href="https://wa.me/918660129212">Message on WhatsApp</a></p><p class="muted">Bangalore, Karnataka, India</p></aside>
         </div></section>"""
+    section_title, detail_cards = PAGE_DETAILS[slug]
+    cards_html = "".join(
+        f'<article class="detail-card"><span>{index:02d}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></article>'
+        for index, (title, copy) in enumerate(detail_cards, 1)
+    )
+    body += f"""<section class="section section-paper"><div class="wrap">
+      <div class="section-heading"><p class="eyebrow">A closer look</p><h2>{escape(section_title)}</h2></div>
+      <div class="detail-grid">{cards_html}</div>
+    </div></section>"""
     return layout(page["title"], page["description"], body, f"/{slug}/")
 
 
 def resource_page(slug: str) -> str:
     resources = {
-        "audit-outline": ("SEO audit outline", "Record the observation, evidence, likely impact, priority, owner and next step. An audit should explain why a finding matters and what needs to happen next.", ["Page and search intent", "Crawl and indexation", "On-page clarity and internal links", "Performance and usability", "Prioritised action list"]),
-        "monthly-report": ("Monthly report outline", "Keep reporting useful by separating work completed, observed movement, interpretation and proposed actions. Do not treat correlation as proof that one change caused an outcome.", ["Work completed and pending", "Search Console trend and date range", "Relevant enquiries where tracking is reliable", "Findings and limitations", "Next priorities and owners"]),
-        "redesign-checklist": ("Website redesign SEO checklist", "Use this list before changing a website. Map important URLs first and keep staging blocked from indexing.", ["Export current URLs and search data", "Map changed URLs to relevant destinations", "Plan one-step permanent redirects", "Keep useful content and internal links", "Check canonicals, sitemap and indexation after launch"]),
+        "audit-outline": (
+            "SEO audit outline",
+            "Record the observation, evidence, likely impact, priority, owner and next step. An audit should explain why a finding matters and what needs to happen next.",
+            ["Page and search intent", "Crawl and indexation", "On-page clarity and internal links", "Performance and usability", "Prioritised action list"],
+            [
+                ("Tie findings to pages", "Name example URLs and note how many important pages appear affected."),
+                ("Separate evidence from impact", "Record what was observed, then explain the plausible consequence without overstating certainty."),
+                ("Give each action an owner", "Add priority, dependencies and a verification step so recommendations can be completed and checked."),
+            ],
+        ),
+        "monthly-report": (
+            "Monthly report outline",
+            "Keep reporting useful by separating work completed, observed movement, interpretation and proposed actions. Do not treat correlation as proof that one change caused an outcome.",
+            ["Work completed and pending", "Search Console trend and date range", "Relevant enquiries where tracking is reliable", "Findings and limitations", "Next priorities and owners"],
+            [
+                ("State the comparison period", "Keep dates, data source and any seasonal or tracking context beside each trend."),
+                ("Explain what changed", "Separate delivered work from observed movement and avoid implying causation without evidence."),
+                ("End with decisions", "List the next actions, owners and open questions rather than reporting numbers without context."),
+            ],
+        ),
+        "redesign-checklist": (
+            "Website redesign SEO checklist",
+            "Use this list before changing a website. Map important URLs first and keep staging blocked from indexing.",
+            ["Export current URLs and search data", "Map changed URLs to relevant destinations", "Plan one-step permanent redirects", "Keep useful content and internal links", "Check canonicals, sitemap and indexation after launch"],
+            [
+                ("Inventory before launch", "Keep a copy of current URLs and identify the pages that bring useful search visits."),
+                ("Map changes deliberately", "Choose a relevant destination for each changed page and avoid sending unrelated URLs to the homepage."),
+                ("Verify after release", "Check redirects, canonicals, crawl access and important page responses once the new site is live."),
+            ],
+        ),
     }
-    title, intro, items = resources[slug]
+    title, intro, items, details = resources[slug]
     list_html = "".join(f"<li>{escape(item)}</li>" for item in items)
     body = page_hero(title, intro, "Resource")
-    body += f'<section class="section"><div class="wrap narrow prose"><h2>Use this as a working outline</h2><p>This is a generic guide, not client evidence or a substitute for reviewing your site.</p><ul>{list_html}</ul><a class="button button-primary" href="/resources/">Back to resources</a></div></section>'
+    details_html = "".join(
+        f'<article class="detail-card"><span>{index:02d}</span><h3>{escape(heading)}</h3><p>{escape(copy)}</p></article>'
+        for index, (heading, copy) in enumerate(details, 1)
+    )
+    body += f"""<section class="section"><div class="wrap narrow prose">
+      <h2>Use this as a working outline</h2><p>This is a generic guide, not client evidence or a substitute for reviewing your site.</p><ul>{list_html}</ul>
+      <a class="button button-primary" href="/resources/">Back to resources</a>
+    </div></section>
+    <section class="section section-paper"><div class="wrap">
+      <div class="section-heading"><p class="eyebrow">Put it into practice</p><h2>Make the next step clear</h2></div>
+      <div class="detail-grid">{details_html}</div>
+    </div></section>"""
     return layout(title, intro, body, f"/resources/{slug}/")
 
 
@@ -440,9 +592,19 @@ def home_page() -> str:
     <div class="hero-actions"><a class="button button-primary" href="/free-seo-audit/">Ask about a free initial audit</a><a class="button button-secondary" href="/seo-services/">Explore SEO services</a></div>
     <p class="hero-note">I start with your website and market. No ranking guarantees or made-up numbers.</p>
   </div>
-  <div class="audit-frame" aria-label="Illustrative annotated SEO audit, not a real client website">
+  <div class="audit-frame" aria-label="Animated illustrative SEO audit, not a real client website">
     <div class="audit-browser" aria-hidden="true"><span></span><span></span><span></span><b>ILLUSTRATIVE REVIEW — NO CLIENT DATA</b></div>
-    <div class="audit-page" aria-hidden="true"><div class="mock-kicker"></div><div class="mock-title"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-cta"></div></div>
+    <div class="audit-page" aria-hidden="true">
+      <div class="mock-kicker"></div><div class="mock-title"></div><div class="mock-line"></div><div class="mock-line"></div><div class="mock-line short"></div><div class="mock-cta"></div>
+      <div class="mock-report"><div class="mock-report-heading"><span>SEARCH VISIBILITY</span><b>ILLUSTRATIVE</b></div>
+        <svg class="mock-chart" viewBox="0 0 300 84" role="presentation">
+          <path class="chart-grid" d="M0 16H300M0 42H300M0 68H300"/>
+          <path class="chart-line" d="M4 65C30 61 39 48 62 52S95 58 116 40 153 46 171 34 202 43 221 23 260 30 296 8"/>
+          <circle class="chart-dot" cx="296" cy="8" r="4"/>
+        </svg>
+        <span class="chart-caption">Concept motion · no client performance data</span>
+      </div>
+    </div>
     <div class="audit-note note-one"><b>01 · CRAWL</b><span>Search engines cannot reliably reach this service page.</span></div>
     <div class="audit-note note-two"><b>02 · CONTENT</b><span>Name the customer question in the heading.</span></div>
     <div class="audit-note note-three"><b>03 · ENQUIRY</b><span>Move the next action closer to the decision.</span></div>
@@ -553,6 +715,27 @@ JS = """(() => {
   document.addEventListener("click", event => {
     if (toggle.getAttribute("aria-expanded") === "true" && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
   });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const revealItems = document.querySelectorAll(
+      "main > section:not(.hero), .detail-card, .service-index li, .work-options a, .resource-list article, .industry-notes li, .plain-list > a, .process-line li"
+    );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+    revealItems.forEach((item, index) => {
+      item.classList.add("motion-in");
+      item.style.setProperty("--motion-index", String(index % 4));
+      observer.observe(item);
+    });
+    document.body.classList.add("motion-ready");
+  }
 })();"""
 
 CSS = r"""@charset "UTF-8";
@@ -565,8 +748,8 @@ h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-he
 .nav-panel{position:absolute;top:calc(100% + 15px);left:-220px;z-index:60;width:min(760px,85vw);display:grid;grid-template-columns:190px 1fr;gap:24px;padding:24px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 14px 35px rgba(32,35,31,.13)}.nav-panel:before{content:"";position:absolute;left:240px;top:-7px;width:12px;height:12px;border-top:1px solid var(--line);border-left:1px solid var(--line);background:#fff;transform:rotate(45deg)}.nav-panel-intro{padding:2px 8px 0 0}.nav-panel-intro strong{font:700 21px Georgia,serif}.nav-panel-intro p{margin:8px 0;color:var(--muted);font-size:14px}.nav-panel-intro>a{font-size:14px;font-weight:700}.nav-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.nav-group{display:grid;align-content:start;gap:6px}.nav-group>span{margin-bottom:4px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}.nav-group a,.nav-panel-small a{color:var(--ink);font-size:14px;text-decoration:none}.nav-group a:hover,.nav-panel-small a:hover{color:var(--green);text-decoration:underline}.nav-panel-small{left:-28px;width:190px;grid-template-columns:1fr;gap:12px;padding:18px}.nav-panel-small:before{left:54px}.nav-cta{padding:10px 13px!important;border-radius:5px;background:var(--green);color:white!important;font-size:13px!important;font-weight:700!important}.nav-cta:hover{background:var(--green-dark);text-decoration:none!important}
 .menu-toggle{display:none;min-height:42px;padding:8px 12px;border:1px solid #b8beb4;border-radius:5px;background:white;color:var(--ink);font:600 14px "IBM Plex Sans",Arial,sans-serif}
 .hero{padding:78px 0 64px}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:54px}.eyebrow{margin-bottom:12px;color:#586554;font-size:12px;font-weight:700;letter-spacing:.085em;text-transform:uppercase}.lead,.page-lead{max-width:680px;color:var(--muted);font-size:19px}.lead{margin:22px 0 28px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--green);border-radius:var(--radius);background:var(--green);color:white;font-weight:700;text-decoration:none}.button:hover{background:var(--green-dark);border-color:var(--green-dark)}.button-secondary{background:white;color:var(--ink);border-color:#aeb5ab}.button-secondary:hover{background:var(--paper);color:var(--ink)}.button-warm{background:var(--rust);border-color:var(--rust)}.button-warm:hover{background:#9e4515;border-color:#9e4515}.hero-note{max-width:520px;margin-top:17px;border-left:3px solid var(--rust);padding-left:12px;color:var(--muted);font-size:14px}
-.audit-frame{position:relative;min-height:375px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--paper);box-shadow:0 12px 30px rgba(32,35,31,.07)}.audit-browser{height:39px;display:flex;align-items:center;gap:6px;padding:0 13px;border-bottom:1px solid var(--line);background:#fff}.audit-browser span{width:7px;height:7px;border-radius:50%;background:#c1c6be}.audit-browser b{margin-left:7px;color:var(--muted);font:600 9px Arial,sans-serif;letter-spacing:.06em}.audit-page{padding:38px 28px}.mock-kicker{width:80px;height:7px;margin:0 0 21px;background:#59684f}.mock-title{width:71%;height:19px;margin-bottom:12px;background:#30332e}.mock-line{height:7px;margin:9px 0;background:#cfd3cc}.mock-line.short{width:56%}.mock-cta{width:75px;height:20px;margin-top:18px;background:#59684f}.audit-note{position:absolute;z-index:2;display:grid;gap:3px;max-width:175px;padding:9px 10px;border:1px solid #dfb88e;border-radius:5px;background:#fff8ed;box-shadow:0 4px 12px rgba(32,35,31,.1);font-size:11px;line-height:1.35}.audit-note b{color:#a84914;font-size:10px;letter-spacing:.04em}.note-one{left:16px;bottom:18px}.note-two{top:57px;right:13px}.note-three{right:25px;bottom:95px}.audit-note:after{position:absolute;width:25px;height:1px;background:var(--rust);content:""}.note-one:after{right:-25px;top:14px;transform:rotate(-12deg)}.note-two:after{left:-25px;top:25px;transform:rotate(12deg)}.note-three:after{left:-25px;top:15px;transform:rotate(-10deg)}
-@media(prefers-reduced-motion:no-preference){.audit-note{opacity:0;transform:translateY(4px);animation:note-arrive .35s ease-out forwards}.note-two{animation-delay:.15s}.note-three{animation-delay:.3s}@keyframes note-arrive{to{opacity:1;transform:translateY(0)}}}
+.audit-frame{position:relative;min-height:390px;overflow:hidden;border:1px solid var(--line);border-radius:7px;background:var(--paper);box-shadow:0 12px 30px rgba(32,35,31,.07)}.audit-browser{height:39px;display:flex;align-items:center;gap:6px;padding:0 13px;border-bottom:1px solid var(--line);background:#fff}.audit-browser span{width:7px;height:7px;border-radius:50%;background:#c1c6be}.audit-browser b{margin-left:7px;color:var(--muted);font:600 9px Arial,sans-serif;letter-spacing:.06em}.audit-page{padding:25px 28px 30px}.mock-kicker{width:80px;height:7px;margin:0 0 21px;background:#59684f}.mock-title{width:71%;height:19px;margin-bottom:12px;background:#30332e}.mock-line{height:7px;margin:9px 0;background:#cfd3cc}.mock-line.short{width:56%}.mock-cta{width:75px;height:20px;margin-top:18px;background:#59684f}.mock-report{margin-top:22px;padding:10px 12px 7px;border:1px solid var(--line);border-radius:4px;background:#fff}.mock-report-heading{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font:700 9px Arial,sans-serif;letter-spacing:.06em}.mock-report-heading b{color:#586554}.mock-chart{display:block;width:100%;height:67px;overflow:visible}.chart-grid{fill:none;stroke:#e8ebe6;stroke-width:1}.chart-line{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:360;stroke-dashoffset:360}.chart-dot{fill:var(--rust);transform-box:fill-box;transform-origin:center}.chart-caption{display:block;color:var(--muted);font-size:9px;line-height:1.4}.audit-note{position:absolute;z-index:2;display:grid;gap:3px;max-width:175px;padding:9px 10px;border:1px solid #dfb88e;border-radius:5px;background:#fff8ed;box-shadow:0 4px 12px rgba(32,35,31,.1);font-size:11px;line-height:1.35}.audit-note b{color:#a84914;font-size:10px;letter-spacing:.04em}.note-one{left:16px;bottom:18px}.note-two{top:57px;right:13px}.note-three{right:25px;bottom:95px}.audit-note:after{position:absolute;width:25px;height:1px;background:var(--rust);content:""}.note-one:after{right:-25px;top:14px;transform:rotate(-12deg)}.note-two:after{left:-25px;top:25px;transform:rotate(12deg)}.note-three:after{left:-25px;top:15px;transform:rotate(-10deg)}
+@media(prefers-reduced-motion:no-preference){.audit-note{opacity:0;transform:translateY(4px);animation:note-arrive .35s ease-out forwards}.note-two{animation-delay:.15s}.note-three{animation-delay:.3s}.chart-line{animation:chart-draw 2.2s .35s ease-out forwards}.chart-dot{animation:chart-pulse 2.2s 2.6s ease-in-out infinite}.mock-report{animation:report-focus 5s 1.2s ease-in-out infinite}@keyframes note-arrive{to{opacity:1;transform:translateY(0)}}@keyframes chart-draw{to{stroke-dashoffset:0}}@keyframes chart-pulse{50%{transform:scale(1.7);opacity:.65}}@keyframes report-focus{50%{box-shadow:0 0 0 3px rgba(52,70,58,.08)}}}
 .trust-strip{border-block:1px solid var(--line)}.trust-row{display:grid;grid-template-columns:repeat(3,1fr)}.trust-row p{display:grid;gap:1px;margin:0;padding:17px 20px;border-right:1px solid var(--line);text-align:center}.trust-row p:last-child{border:0}.trust-row strong{font:700 18px Georgia,serif}.trust-row span{color:var(--muted);font-size:13px}
 .section{padding:70px 0}.section-paper{background:var(--paper)}.section-heading{max-width:700px;margin-bottom:32px}.section-heading>p:not(.eyebrow){color:var(--muted)}.problem-list{border-top:1px solid var(--line)}.problem-list>a{display:grid;grid-template-columns:50px 1fr 30px;align-items:center;gap:16px;padding:19px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.problem-no{color:var(--rust);font:18px Georgia,serif}.problem-list strong,.problem-list small{display:block}.problem-list strong{font:700 20px Georgia,serif}.problem-list small{margin-top:3px;color:var(--muted);font-size:14px}.problem-list .arrow{color:var(--rust);font-size:20px;text-align:right}.problem-list>a:hover strong{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .two-column{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}.principle-list{border-top:1px solid var(--line)}.principle-list p{display:grid;gap:3px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.principle-list span{color:var(--muted);font-size:14px}
@@ -579,10 +762,12 @@ h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-he
 .service-group{margin:38px 0}.service-group h2{font-size:30px}.service-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0;padding:0;border-top:1px solid var(--line);list-style:none}.service-index li{border-bottom:1px solid var(--line)}.service-index a{display:grid;gap:4px;padding:16px 0;color:var(--ink);text-decoration:none}.service-index a:hover strong{text-decoration:underline;text-underline-offset:3px}.service-index strong{font:700 19px Georgia,serif}.service-index span{color:var(--muted);font-size:14px}.related-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 30px;margin:0 0 28px;padding:0;list-style:none}.related-list a{text-decoration:none}.related-list a:hover{text-decoration:underline}
 .faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}.faq-item summary{padding:18px 36px 18px 0;cursor:pointer;font-weight:700;list-style:none}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{float:right;content:"+";color:var(--rust);font-size:20px}.faq-item[open] summary:after{content:"−"}.faq-item p{max-width:750px;padding:0 0 16px;color:var(--muted)}
 .plain-list{border-top:1px solid var(--line)}.plain-list>a{display:grid;grid-template-columns:45px 245px 1fr;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.plain-list>a>span{color:var(--rust);font:18px Georgia,serif}.plain-list strong{font:700 20px Georgia,serif}.plain-list small{color:var(--muted);font-size:14px}.plain-list>a:hover strong{text-decoration:underline}.narrow{max-width:840px}.empty-state{max-width:700px;padding:28px;border:1px solid var(--line);background:var(--paper)}.empty-state h2{font-size:32px}.industry-notes{display:grid;grid-template-columns:repeat(2,1fr);gap:0 42px;margin:28px 0 0;padding:0;border-top:1px solid var(--line);list-style:none}.industry-notes li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}.industry-notes strong{font:700 19px Georgia,serif}.industry-notes span{color:var(--muted);font-size:14px}.resource-list article{display:grid;grid-template-columns:42px 1fr auto;gap:18px;align-items:center;padding:21px 0;border-top:1px solid var(--line)}.resource-list article:last-child{border-bottom:1px solid var(--line)}.resource-list article>span{color:var(--rust);font:18px Georgia,serif}.resource-list h2{margin:0 0 4px;font-size:24px}.resource-list p{margin:0;color:var(--muted);font-size:14px}.resource-list a{font-weight:700;text-decoration:none}.resource-list a:hover{text-decoration:underline}.contact-layout{display:grid;grid-template-columns:1fr .8fr;gap:65px}.contact-card{padding:24px;border:1px solid var(--line);background:var(--paper)}.contact-card h2{font-size:30px}.contact-card a{font-weight:700}.muted{color:var(--muted)}.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:34px;padding-top:48px;padding-bottom:38px}.site-footer{background:#171b17;color:#d9ddd6}.site-footer h2{margin-bottom:13px;color:white;font:700 16px "IBM Plex Sans",Arial,sans-serif;letter-spacing:0}.footer-brand{margin-bottom:14px;color:white}.footer-brand .brand-accent{color:#bac6b7}.footer-grid p{max-width:280px;color:#d0d5ce;font-size:14px}.footer-grid ul{margin:0;padding:0;list-style:none}.footer-grid li{margin:6px 0}.footer-grid a{color:#e5e8e2;font-size:14px;text-decoration:none}.footer-grid a:hover{text-decoration:underline}.footer-bottom{display:flex;justify-content:space-between;gap:18px;padding-top:16px;padding-bottom:18px;border-top:1px solid #343a32;color:#c5cbc1;font-size:13px}.footer-bottom nav{display:flex;flex-wrap:wrap;gap:16px}.footer-bottom a{color:#e5e8e2}.mobile-contact{display:none}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.detail-card{min-height:190px;padding:21px;border:1px solid var(--line);background:#fff}.detail-card>span{display:inline-grid;width:30px;height:30px;place-items:center;margin-bottom:16px;border:1px solid #d6ddd4;border-radius:50%;color:var(--rust);font:14px Georgia,serif}.detail-card h3{margin-bottom:9px;font-size:22px}.detail-card p{margin:0;color:var(--muted);font-size:14px}.detail-grid+.scope-note{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.page-intro .wrap{animation:intro-arrive .55s ease-out both}@keyframes intro-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}body.motion-ready .motion-in{opacity:0;transform:translateY(13px);transition:opacity .55s ease,transform .55s ease;transition-delay:calc(var(--motion-index,0)*65ms)}body.motion-ready .motion-in.is-visible{opacity:1;transform:translateY(0)}.button,.work-options a,.detail-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.button:hover,.work-options a:hover,.detail-card:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(32,35,31,.08)}}
 @media(max-width:1080px){.header-inner{min-height:72px;justify-content:space-between}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.primary-nav{position:fixed;z-index:55;top:72px;right:0;bottom:0;left:0;display:none;overflow-y:auto;align-items:stretch;flex-direction:column;gap:0;margin:0;padding:18px 26px 30px;background:#fff}.primary-nav.is-open{display:flex}.primary-nav>a,.nav-dropdown>summary{width:100%;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}.nav-dropdown{width:100%}.nav-panel,.nav-panel-small{position:static;width:100%;display:none;grid-template-columns:1fr;gap:15px;margin:8px 0 15px;padding:16px;border:1px solid var(--line);box-shadow:none}.nav-panel:before{display:none}.nav-dropdown[open]>.nav-panel{display:grid}.nav-groups{grid-template-columns:repeat(2,1fr)}.nav-panel-small[open],.nav-dropdown[open]>.nav-panel-small{display:grid}.nav-cta{margin-top:15px;text-align:center}.header-inner{position:relative}.hero-grid{grid-template-columns:1fr 1fr;gap:30px}.content-columns{gap:36px}.primary-nav .nav-cta{width:max-content}.two-column,.ai-feature{gap:40px}}
-@media(max-width:760px){.wrap{padding-inline:20px}.hero{padding:50px 0 42px}.hero-grid{grid-template-columns:1fr;gap:30px}.lead,.page-lead{font-size:17px}.hero-actions{flex-direction:column}.hero-actions .button{width:100%}.audit-frame{min-height:320px}.audit-note{max-width:145px;font-size:10px}.note-one{left:10px;bottom:13px}.note-two{top:57px;right:8px}.note-three{display:none}.trust-row{grid-template-columns:1fr}.trust-row p{border-right:0;border-bottom:1px solid var(--line)}.trust-row p:last-child{border-bottom:0}.section{padding:52px 0}.two-column,.ai-feature,.content-columns,.contact-layout{grid-template-columns:1fr;gap:30px}.process-line{grid-template-columns:1fr;gap:0}.process-line li{padding:13px 0 13px 28px;border-top:0;border-left:2px solid var(--line)}.process-line li:before{top:14px;left:-8px}.process-line span{margin-top:2px}.work-options,.contact-steps,.service-index,.industry-notes{grid-template-columns:1fr;gap:12px}.problem-list>a{grid-template-columns:34px 1fr 22px;gap:10px}.problem-list strong{font-size:18px}.service-group{margin:30px 0}.plain-list>a{grid-template-columns:34px 1fr 20px;gap:10px}.plain-list small{grid-column:2 / -1}.resource-list article{grid-template-columns:30px 1fr;gap:12px}.resource-list article>a{grid-column:2}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column}.mobile-contact{position:fixed;z-index:45;right:0;bottom:0;left:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);background:white}.mobile-contact a{display:grid;min-height:52px;place-items:center;color:var(--ink);font-weight:700;text-decoration:none}.mobile-contact a:last-child{background:var(--rust);color:white}body{padding-bottom:52px}}
+@media(max-width:760px){.wrap{padding-inline:20px}.hero{padding:50px 0 42px}.hero-grid{grid-template-columns:1fr;gap:30px}.lead,.page-lead{font-size:17px}.hero-actions{flex-direction:column}.hero-actions .button{width:100%}.audit-frame{min-height:390px}.audit-page{padding:22px 18px 26px}.mock-report{margin-top:17px}.audit-note{max-width:145px;font-size:10px}.note-one{left:10px;bottom:13px}.note-two{top:57px;right:8px}.note-three{display:none}.trust-row{grid-template-columns:1fr}.trust-row p{border-right:0;border-bottom:1px solid var(--line)}.trust-row p:last-child{border-bottom:0}.section{padding:52px 0}.two-column,.ai-feature,.content-columns,.contact-layout{grid-template-columns:1fr;gap:30px}.detail-grid{grid-template-columns:1fr;gap:12px}.detail-card{min-height:0}.process-line{grid-template-columns:1fr;gap:0}.process-line li{padding:13px 0 13px 28px;border-top:0;border-left:2px solid var(--line)}.process-line li:before{top:14px;left:-8px}.process-line span{margin-top:2px}.work-options,.contact-steps,.service-index,.industry-notes{grid-template-columns:1fr;gap:12px}.problem-list>a{grid-template-columns:34px 1fr 22px;gap:10px}.problem-list strong{font-size:18px}.service-group{margin:30px 0}.plain-list>a{grid-template-columns:34px 1fr 20px;gap:10px}.plain-list small{grid-column:2 / -1}.resource-list article{grid-template-columns:30px 1fr;gap:12px}.resource-list article>a{grid-column:2}.footer-grid{grid-template-columns:1fr 1fr;gap:28px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column}.mobile-contact{position:fixed;z-index:45;right:0;bottom:0;left:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);background:white}.mobile-contact a{display:grid;min-height:52px;place-items:center;color:var(--ink);font-weight:700;text-decoration:none}.mobile-contact a:last-child{background:var(--rust);color:white}body{padding-bottom:52px}}
 @media(max-width:420px){.brand{font-size:22px}.brand-icon{width:34px;height:34px}.nav-groups{grid-template-columns:1fr}.primary-nav{padding-inline:20px}.audit-note{max-width:135px}.audit-page{padding-inline:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.chart-line{stroke-dashoffset:0}}
 """
 
 if __name__ == "__main__":
