@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1120px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "primary", "name": "Charcoal Olive", "color": "#34463A" },
+        { "slug": "ink", "name": "Ink", "color": "#20231F" },
+        { "slug": "muted", "name": "Muted", "color": "#656A62" },
+        { "slug": "surface", "name": "Surface", "color": "#F3F4F1" },
+        { "slug": "line", "name": "Line", "color": "#DDE1DA" },
+        { "slug": "white", "name": "White", "color": "#FFFFFF" }
+      ],
+      "custom": false
+    },
+    "spacing": {
+      "units": ["px", "rem", "vh", "vw", "%"],
+      "spacingSizes": [
+        { "slug": "20", "name": "2", "size": "16px" },
+        { "slug": "30", "name": "3", "size": "24px" },
+        { "slug": "40", "name": "4", "size": "32px" },
+        { "slug": "50", "name": "5", "size": "48px" },
+        { "slug": "60", "name": "6", "size": "64px" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "slug": "sora",
+          "name": "Sora",
+          "fontFamily": "Sora, Arial, sans-serif"
+        },
+        {
+          "slug": "inter",
+          "name": "Inter",
+          "fontFamily": "Inter, Arial, sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#FFFFFF",
+      "text": "#20231F"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--inter)",
+      "fontSize": "16px",
+      "lineHeight": "1.7"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--sora)",
+          "fontWeight": "700",
+          "lineHeight": "1.15"
+        }
+      },
+      "link": {
+        "color": { "text": "#34463A" },
+        "typography": { "textDecoration": "none" }
+      },
+      "button": {
+        "border": { "radius": "12px" },
+        "color": { "background": "#34463A", "text": "#FFFFFF" },
+        "spacing": { "padding": { "top": "14px", "bottom": "14px", "left": "22px", "right": "22px" } }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}
